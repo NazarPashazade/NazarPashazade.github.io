@@ -10,17 +10,17 @@ The public pages for Atropia Studio's games: privacy policies, terms and links. 
 | All          | [Atropia Studio links](links/index.html)                          | Google Play, social accounts, e-mail, privacy links |
 | Oak Puzzle   | [Privacy policy](oak-puzzle-privacy/index.html)                   | the game's privacy policy, linked from the app      |
 | Oak Puzzle   | [Delete your account](oak-puzzle-privacy/delete-account.html)     | how to delete the cloud profile and its data        |
-| IRON WARRANT | [Privacy policy](iron-warrant-privacy/index.html)                 | the game's privacy policy                           |
-| IRON WARRANT | [Terms of use](iron-warrant-terms/index.html)                     | the online terms                                    |
-| IRON WARRANT | [Delete your online ID](iron-warrant-delete-online-id/index.html) | how to delete the online ID                         |
-| IRON WARRANT | [Join a match](join/index.html)                                   | the target of shared match links; opens the game    |
+| KALDRIX | [Privacy policy](kaldrix-privacy/index.html)                 | the game's privacy policy                           |
+| KALDRIX | [Terms of use](kaldrix-terms/index.html)                     | the online terms                                    |
+| KALDRIX | [Delete your online ID](kaldrix-delete-online-id/index.html) | how to delete the online ID                         |
+| KALDRIX | [Join a match](join/index.html)                                   | the target of shared match links; opens the game    |
 
 ## Other files
 
 | File                          | Why it is there                                                      |
 | ----------------------------- | -------------------------------------------------------------------- |
 | `app-ads.txt`                 | the AdMob seller record. Google checks it at the site's root.        |
-| `.well-known/assetlinks.json` | lets IRON WARRANT on Android open `join/` links. Never edit by hand. |
+| `.well-known/assetlinks.json` | lets KALDRIX on Android open `join/` links. Never edit by hand. |
 | `.nojekyll`                   | serves the files as they are, without Jekyll.                        |
 | `links/logo.png`              | the studio logo on the links page.                                   |
 
