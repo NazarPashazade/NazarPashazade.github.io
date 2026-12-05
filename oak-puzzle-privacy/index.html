@@ -44,9 +44,20 @@ Optional purchases go through Google Play, which handles the payment. We receive
 </ul>
 <p>The sections below explain these services and your choices.</p>
 <h2>On iPhone</h2>
-<p>The iPhone version shows ads and offers optional purchases, like the Android version. It has no leaderboards, no friend
-invites, no cloud profile and no account.</p>
+<p>The iPhone version shows ads and offers optional purchases, like the Android version. It has the same optional
+leaderboards and cloud profile, but no friend invites.</p>
 <ul>
+<li>
+Leaderboards and the cloud profile work as described under "Leaderboards", with Apple's Game Center in place of Google
+Play Games. Nothing is sent unless you join or turn on sync.
+</li>
+<li>
+To sign you in, Firebase receives Game Center's signed proof of identity and your Game Center player IDs, and creates a
+Firebase account. Your public player ID is that account's ID. Your Game Center name is not published.
+</li>
+<li>
+To ask for deletion without the app, send us your nickname or player ID. We may ask you to verify ownership.
+</li>
 <li>
 Your progress, coins, settings and profile are stored on the iPhone, as listed under "Information stored on your
 device" below.
@@ -80,8 +91,7 @@ The daily reminder works as described under "Reminders": your phone writes it, a
 Apple may show its own rating prompt after a few won levels. We receive no information from it.
 </li>
 </ul>
-<p>The sections about leaderboards, cloud profiles, invites, Android backup and Google Play updates apply only to the
-Android version.</p>
+<p>The sections about invites, Android backup and Google Play updates apply only to the Android version.</p>
 <h2>Information stored on your device</h2>
 <p>The game saves the following on your device so that it can continue where you left off:</p>
 <ul>
