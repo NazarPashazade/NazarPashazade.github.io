@@ -7,13 +7,13 @@ The public pages for Atropia Studio's games: privacy policies, terms and links. 
 
 | Game         | Page                                                              | What it holds                                       |
 | ------------ | ----------------------------------------------------------------- | --------------------------------------------------- |
-| All          | [Atropia Studio links](links/index.html)                          | Google Play, social accounts, e-mail, privacy links |
-| Oak Puzzle   | [Privacy policy](oak-puzzle-privacy/index.html)                   | the game's privacy policy, linked from the app      |
-| Oak Puzzle   | [Delete your account](oak-puzzle-privacy/delete-account.html)     | how to delete the cloud profile and its data        |
-| KALDRIX | [Privacy policy](kaldrix-privacy/index.html)                 | the game's privacy policy                           |
-| KALDRIX | [Terms of use](kaldrix-terms/index.html)                     | the online terms                                    |
-| KALDRIX | [Delete your online ID](kaldrix-delete-online-id/index.html) | how to delete the online ID                         |
-| KALDRIX | [Join a match](join/index.html)                                   | the target of shared match links; opens the game    |
+| All          | [Atropia Studio links](https://nazarpashazade.github.io/links/)                          | Google Play, social accounts, e-mail, privacy links |
+| Oak Puzzle   | [Privacy policy](https://nazarpashazade.github.io/oak-puzzle-privacy/)                   | the game's privacy policy, linked from the app      |
+| Oak Puzzle   | [Delete your account](https://nazarpashazade.github.io/oak-puzzle-privacy/delete-account.html)     | how to delete the cloud profile and its data        |
+| KALDRIX | [Privacy policy](https://nazarpashazade.github.io/kaldrix-privacy/)                 | the game's privacy policy                           |
+| KALDRIX | [Terms of use](https://nazarpashazade.github.io/kaldrix-terms/)                     | the online terms                                    |
+| KALDRIX | [Delete your online ID](https://nazarpashazade.github.io/kaldrix-delete-online-id/) | how to delete the online ID                         |
+| KALDRIX | [Join a match](https://nazarpashazade.github.io/join/)                                   | the target of shared match links; opens the game    |
 
 ## Other files
 
