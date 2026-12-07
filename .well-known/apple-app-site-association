@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P3DS3Q9QY8.com.kaldrix.game", "P3DS3Q9QY8.com.kaldrix.game.test"],
+        "components": [{ "/": "/join/*" }]
+      }
+    ]
+  }
+}
