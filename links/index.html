@@ -39,6 +39,7 @@
             .game {
                 display: flex;
                 align-items: center;
+                flex-wrap: wrap;
                 gap: 12px;
                 padding: 14px;
                 margin: 10px 0;
@@ -47,7 +48,7 @@
                 border: 2px solid #d9c3a3;
                 text-align: left;
             }
-            .game img {
+            .game > img {
                 width: 64px;
                 height: 64px;
                 border-radius: 16px;
@@ -64,21 +65,20 @@
             .game .grow {
                 flex: 1;
             }
-            a.get {
-                padding: 10px 12px;
-                border-radius: 999px;
-                background: linear-gradient(#d2744b, #9e3f24);
-                color: #fff;
-                font-weight: 700;
-                font-size: 14px;
-                text-decoration: none;
-                white-space: nowrap;
-            }
             .stores {
                 display: flex;
-                flex-direction: column;
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 8px;
-                text-align: center;
+                width: 100%;
+            }
+            .stores a {
+                border-radius: 7px;
+            }
+            .stores img {
+                display: block;
+                height: 40px;
+                width: auto;
             }
             .soon {
                 font-size: 13px;
@@ -113,11 +113,19 @@
                 text-decoration: none;
             }
             a.button:hover,
-            a.button:focus-visible,
-            a.get:hover,
-            a.get:focus-visible {
+            a.button:focus-visible {
                 border-color: #9a5a3c;
                 outline: none;
+            }
+            .stores a:focus-visible {
+                outline: 2px solid #9a5a3c;
+                outline-offset: 2px;
+            }
+            footer small {
+                display: block;
+                margin-top: 16px;
+                font-size: 11px;
+                color: #7a5a44;
             }
             footer {
                 margin-top: 32px;
@@ -141,12 +149,14 @@
                     <span>A calm block puzzle</span>
                 </div>
                 <div class="stores">
-                    <a class="get" href="https://apps.apple.com/app/id6843186173">App Store</a>
+                    <a href="https://apps.apple.com/app/id6843186173">
+                        <img src="app-store.svg" width="120" height="40" alt="Download on the App Store" />
+                    </a>
                     <a
-                        class="get"
                         href="https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle&amp;referrer=utm_source%3Dlinks%26utm_campaign%3Dlinks-page"
-                        >Google Play</a
                     >
+                        <img src="google-play.png" width="134" height="40" alt="Get it on Google Play" />
+                    </a>
                 </div>
             </div>
             <div class="game">
@@ -174,6 +184,10 @@
 
             <footer>
                 <a href="mailto:atropia.studio@gmail.com">atropia.studio@gmail.com</a>
+                <small
+                    >App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of
+                    Google LLC.</small
+                >
             </footer>
         </main>
     </body>
