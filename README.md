@@ -7,7 +7,7 @@ The public pages for Atropia Studio's games: privacy policies, terms and links. 
 
 | Game         | Page                                                              | What it holds                                       |
 | ------------ | ----------------------------------------------------------------- | --------------------------------------------------- |
-| All          | [Atropia Studio links](https://nazarpashazade.github.io/links/)                          | Google Play, social accounts, e-mail, privacy links |
+| All          | [Atropia Studio links](https://nazarpashazade.github.io/links/)                          | App Store and Google Play, social accounts, e-mail, privacy links |
 | Oak Puzzle   | [Privacy policy](https://nazarpashazade.github.io/oak-puzzle-privacy/)                   | the game's privacy policy, linked from the app      |
 | Oak Puzzle   | [Delete your account](https://nazarpashazade.github.io/oak-puzzle-privacy/delete-account.html)     | how to delete the cloud profile and its data        |
 | KALDRIX | [Privacy policy](https://nazarpashazade.github.io/kaldrix-privacy/)                 | the game's privacy policy                           |
