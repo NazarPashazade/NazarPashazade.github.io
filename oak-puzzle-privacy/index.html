@@ -16,7 +16,7 @@ a{color:#9a5a3c}
 <body>
 <main>
 <h1>Oak Puzzle — Privacy Policy</h1>
-<p>Effective date: 5 December 2026</p>
+<p>Effective date: 23 December 2026</p>
 <p>Reviewed for <code>3.5.1</code>: 29 November 2026.</p>
 <p>This page is published at <a href="https://nazarpashazade.github.io/oak-puzzle-privacy/" rel="nofollow">Oak Puzzle's privacy website</a>.</p>
 <p>Oak Puzzle is a single-player puzzle game published by Atropia Studio ("we"). This policy explains what the game does with
@@ -31,9 +31,10 @@ Google AdMob shows ads and may use your device's advertising ID.
 </li>
 <li>
 Optional Firebase rankings publish your nickname, built-in avatar ID, player ID, Daily Challenge scores and their dates.
+Your photo, age, country and gender are added only if you switch each one on.
 </li>
 <li>
-Optional Firebase friend invites store a random invite code with your Play Games player ID, readable only by you.
+Optional Firebase friend invites store a random invite code with your Play Games or Game Center player ID, readable only by you.
 </li>
 <li>
 Optional Firebase cloud sync separately stores private Profile details and publishes your nickname and built-in avatar ID.
@@ -45,11 +46,11 @@ Optional purchases go through Google Play, which handles the payment. We receive
 <p>The sections below explain these services and your choices.</p>
 <h2>On iPhone</h2>
 <p>The iPhone version shows ads and offers optional purchases, like the Android version. It has the same optional
-leaderboards and cloud profile, but no friend invites.</p>
+leaderboards, cloud profile and friend invites.</p>
 <ul>
 <li>
-Leaderboards and the cloud profile work as described under "Leaderboards", with Apple's Game Center in place of Google
-Play Games. Nothing is sent unless you join or turn on sync.
+Leaderboards, the cloud profile, cloud save and friend invites work as described in their sections, with Apple's Game
+Center in place of Google Play Games. On iPhone a friend types the invite code; there is no install referrer. Nothing is sent unless you join or turn on sync.
 </li>
 <li>
 To sign you in, Firebase receives Game Center's signed proof of identity and your Game Center player IDs, and creates a
@@ -91,7 +92,7 @@ The daily reminder works as described under "Reminders": your phone writes it, a
 Apple may show its own rating prompt after a few won levels. We receive no information from it.
 </li>
 </ul>
-<p>The sections about invites, Android backup and Google Play updates apply only to the Android version.</p>
+<p>The sections about Android backup and Google Play updates apply only to the Android version.</p>
 <h2>Information stored on your device</h2>
 <p>The game saves the following on your device so that it can continue where you left off:</p>
 <ul>
@@ -136,18 +137,25 @@ the day's task progress, including Oak Puzzle levels and which games you played,
 the name and score of yesterday's leaderboard winner, so that the daily screen can show them;
 </li>
 <li>
-your invite code, how many friends it has paid, and, for a friend, the code received from the install link and whether
+your invite code, how many friends it has paid, and, for a friend, the code received from the install link or typed in, and whether
 it was accepted;
 </li>
 <li>
-your profile, if you fill it in: your chosen name, optional age, gender and country, and built-in avatar ID.
+your profile, if you fill it in: your chosen name, optional age, gender and country, built-in avatar ID or your own
+photo, which details you show on the leaderboard, and the players you blocked.
 </li>
 </ul>
-<p>Only built-in avatars can be selected. Older custom-photo selections become the default avatar.
+<p>When you pick a date of birth, the game calculates your age and keeps the month and day on this device for your
+birthday gift. The birth year is not stored, and the month and day are not included in cloud saves or rankings.</p>
+<p>You can choose your own profile photo with the system photo picker, which needs no photo permission. You can position
+and crop it before saving. The game makes the crop 160 × 160 pixels and keeps only that small copy, never the original
+file or its location.
 Photo copies saved by older versions stay unused on the device until the app's local data is cleared.
 They are not uploaded.</p>
 <p>We cannot see this local information, except details you choose to share or sync as described below.
-Clearing the app's data or uninstalling removes the local copy. It does not delete your cloud profile or account.</p>
+Clearing the app's data or uninstalling removes the local copy. It does not delete your cloud profile or account.
+Settings → Reset progress starts chosen games again on this device. Its Delete everything button first deletes your
+cloud save, cloud profile and Firebase account, then everything the game keeps on this device.</p>
 <h3>Android backup</h3>
 <p>If your phone's backup setting is on, Android copies this data to a private folder in your own Google Drive. Your
 progress then returns when you install the game again or set up a new phone.</p>
@@ -176,9 +184,8 @@ not stored anywhere else. You can change the language in Settings.</p>
 <p>The game has no analytics or tracking of our own. Optional cloud profiles use the Firebase account described below.
 Optional cloud features authenticate through Google Play Games; we do not ask for your e-mail address.
 The game does not read your contacts, location,
-files, microphone or camera. It does not guess your country from your location. We do not receive your advertising ID.
-Google AdMob uses it, as the Ads section says.
-The game does not open your photo library or offer custom profile photos.</p>
+files, microphone or camera. It sees only the one photo you pick. It does not guess your country from your location. We do not receive your advertising ID.
+Google AdMob uses it, as the Ads section says.</p>
 <h2>Ads</h2>
 <p>The game shows ads from Google AdMob, in two ways:</p>
 <ul>
@@ -225,8 +232,21 @@ Use a nickname without sensitive information.
 Your Google profile can remain private; Oak Puzzle does not change Google's privacy settings.
 </li>
 <li>
-<strong>Scores.</strong> Only your saved first Daily Challenge result for today and future first results are submitted.
-Practice runs, ordinary levels and Endless scores are not submitted. Earlier Google scores are not imported.
+<strong>Details you choose to show.</strong> Profile → On the leaderboard has a switch each for your photo, age, country and
+gender. All are off at first. Each one you switch on is added to your public record; switching it off or leaving
+removes it. Age is shown only from 13. The Countries tab lists players who show the same country as yours.
+</li>
+<li>
+<strong>Report and block.</strong> Tap another player to report their photo or name, or to block them on your device.
+A report or a block stores your player ID, the other player's ID and the reason, which only we can read, for
+review; we remove photos and names that break the rules. Without joining, a report opens an e-mail to us instead.
+Blocked players stay listed under Blocked players on your device, where you can unblock them.
+Blocked players are kept only on your device.
+</li>
+<li>
+<strong>Scores.</strong> Joining shares today's saved Daily Challenge result and updates it with each completed replay.
+The all-time ranking keeps your highest Daily Challenge score. Ordinary levels and non-Daily Endless scores are not submitted.
+Earlier Google scores are not imported.
 </li>
 <li>
 <strong>Small records.</strong> One public record keeps your latest played local date, that day's score and your all-time best.
@@ -239,13 +259,14 @@ Your own public result appears once in the list, or separately when outside the 
 Today follows the device's local date.
 </li>
 <li>
-<strong>Leave.</strong> "Leave public leaderboard" removes your public scores and stops future submissions.
+<strong>Leave.</strong> At the bottom of the leaderboard, select <strong>Leave</strong> and confirm to remove your public scores and stop future submissions.
 Failed removal stays pending and retryable; scores may remain public until it succeeds.
 With separate cloud-profile consent, your public nickname, avatar ID and private Profile remain.
 Otherwise, the public record is deleted.
 </li>
 <li>
-<strong>Separate consent.</strong> Joining does not enable private Profile sync or upload your age, gender or country.
+<strong>Separate consent.</strong> Joining does not enable private Profile sync. It uploads your photo, age, gender or country
+only if you switched them on.
 Leaving retains the Firebase account so Profile's deletion control remains available.
 </li>
 <li>
@@ -270,8 +291,8 @@ Other players see changes when they reload their leaderboard.
 Cloud sync alone does not join the public ranking or publish scores.
 </li>
 <li>
-<strong>Avatars only.</strong> Only a built-in avatar identifier is stored; avatar images already ship with the game.
-Firebase does not receive photos, other game progress, statistics, settings or local photo paths.
+<strong>No photos.</strong> Only a built-in avatar identifier is stored; avatar images already ship with the game.
+Cloud sync does not receive your photo, other game progress, statistics, settings or local photo paths.
 Separately consented public Daily scores are described above.
 </li>
 <li>
@@ -313,6 +334,28 @@ Include your Play Games player ID, but never a password or sign-in token. We may
 Firebase keeps authentication IP logs for a few weeks. Its live and backup authentication data can take up to 180 days to clear.
 </li>
 </ul>
+<h3>Cloud save</h3>
+<ul>
+<li>
+<strong>Automatic while you are signed in.</strong> If you are signed in to Play Games or Game Center, the game is saved by itself,
+privately, in Cloud Firestore (Frankfurt, Germany). The game never asks you to sign in for this. Only your own
+signed-in account can read, replace or delete it.
+</li>
+<li>
+<strong>What it holds.</strong> Progress, coins, awards, daily tasks, the coin history, your Profile (including your profile photo,
+leaderboard choices and blocked players) and settings. Purchases are restored from the store instead; ad history and
+update prompts stay on the device.
+</li>
+<li>
+<strong>Restore.</strong> On a new device or after reinstalling, sign in with the same account. If a cloud save exists, you choose
+to use it or to replace it with the game on that device. Changes are saved about half a minute after they happen and
+when you leave the app; a newer cloud save from another device is loaded at start.
+</li>
+<li>
+<strong>Delete.</strong> Settings → Delete cloud save removes it and stops saving until you choose Turn on cloud save there.
+Delete everything in Settings also removes it.
+</li>
+</ul>
 <p>See <a href="https://firebase.google.com/support/privacy" rel="nofollow">Firebase privacy and security information</a> for Google's processing and retention details.</p>
 <h2>Permissions</h2>
 <ul>
@@ -343,26 +386,28 @@ your browser or in Google Play.</p>
 <h2>Invites and ratings</h2>
 <ul>
 <li>
-<strong>Invite friends</strong> (Android, signed in with Play Games) opens your phone's share sheet with a message and the game's
-Google Play link. The app you pick sends it; the game sends nothing.
+<strong>Invite friends</strong> (signed in with Play Games or Game Center) opens your phone's share sheet with a message and the
+game's store link. The app you pick sends it; the game sends nothing.
 <ul>
 <li>
-Sharing creates a random 8-letter invite code. Firebase stores it with your Play Games player ID and the number of
+Sharing creates a random 8-letter invite code. Firebase stores it with your Play Games or Game Center player ID and the number of
 friends already paid. The link carries the code, not your name.
 </li>
 <li>
 Only you can read your code. Other players cannot see it or who owns it.
 </li>
 <li>
-A friend who installs from the link: the game reads Google Play's install referrer once and keeps the code on the
-device. After five won levels the friend may accept, signing in with Play Games.
+A friend who installs from the link on Android: the game reads Google Play's install referrer once and keeps the
+code on the device. On iPhone the friend types the code. After one won level the friend may accept, signing in
+with Play Games or Game Center.
 </li>
 <li>
 Accepting stores the friend's player ID and the code in Firebase. It also adds an empty record to your code, so
-your game can count friends. The record holds no ID. Each account can accept once, never its own code.
+your game can count friends. The record holds no ID. Each account can accept once, never its own code, and only in
+its first 3 days. Firebase stores the time of your first sign-in for this, with your Play Games player ID.
 </li>
 <li>
-Deleting the cloud profile removes your invite code and your acceptance. Empty join records stay and name no one.
+Deleting the cloud profile removes your invite code, your acceptance and that time. Empty join records stay and name no one.
 </li>
 </ul>
 </li>
