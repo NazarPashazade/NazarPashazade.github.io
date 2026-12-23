@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Play Oak Puzzle with me</title>
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                background: #f3e9da;
+                color: #4a3426;
+                font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+            }
+            main {
+                width: 100%;
+                max-width: 400px;
+                box-sizing: border-box;
+                padding: 40px 20px;
+                text-align: center;
+            }
+            h1 {
+                font-family: Georgia, serif;
+                font-size: 32px;
+                margin: 0 0 6px;
+            }
+            p {
+                margin: 0 0 14px;
+            }
+            .code {
+                display: inline-block;
+                margin: 4px 0 18px;
+                padding: 12px 22px;
+                border-radius: 18px;
+                background: #fbf0de;
+                border: 2px dashed #d6a53d;
+                font-size: 30px;
+                font-weight: 700;
+                letter-spacing: 0.18em;
+                user-select: all;
+            }
+            .stores {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .stores a {
+                display: block;
+            }
+            .stores img {
+                display: block;
+                height: 54px;
+                width: auto;
+            }
+            .stores a:focus-visible {
+                outline: 3px solid #b97a1d;
+                outline-offset: 4px;
+                border-radius: 10px;
+            }
+            [hidden] {
+                display: none !important;
+            }
+            .hint {
+                font-size: 15px;
+                color: #7a5a44;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Oak Puzzle</h1>
+            <p>A friend invited you to play five relaxing games in one.</p>
+            <div id="codeBox" hidden>
+                <p class="hint" id="codeHint">Your friend's invite code:</p>
+                <div class="code" id="code"></div>
+            </div>
+            <div class="stores">
+                <a id="play" href="https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle">
+                    <img src="../links/google-play.png" alt="Get it on Google Play" />
+                </a>
+                <a id="apple" href="https://apps.apple.com/app/id6843186173">
+                    <img src="../links/app-store.svg" alt="Download on the App Store" />
+                </a>
+            </div>
+            <p class="hint" id="typeHint" hidden>
+                After installing, open Oak Puzzle, go to Invite and type the code above.
+            </p>
+        </main>
+        <script>
+            var PLAY = "https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle";
+            var match = /[?&]c=([A-HJ-NP-Za-hj-np-z2-9]{8})/.exec(location.search);
+            var code = match ? match[1].toUpperCase() : "";
+            var ua = navigator.userAgent;
+            var android = /Android/i.test(ua);
+            var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+            // On Android the code travels in the Play install referrer, so the game reads it by itself.
+            if (code) {
+                PLAY += "&referrer=" + encodeURIComponent("utm_source=invite&utm_campaign=friends&utm_content=" + code);
+            }
+            document.getElementById("play").href = PLAY;
+
+            if (code) {
+                document.getElementById("code").textContent = code;
+                document.getElementById("codeBox").hidden = false;
+                document.getElementById("typeHint").hidden = false;
+            }
+            if (ios) document.getElementById("play").hidden = true;
+            else if (!android) document.getElementById("typeHint").hidden = true;
+            if (android) {
+                document.getElementById("apple").hidden = true;
+                document.getElementById("codeBox").hidden = true;
+                document.getElementById("typeHint").hidden = true;
+                location.replace(PLAY);
+            }
+            if (ios && code && navigator.clipboard) {
+                document.getElementById("apple").addEventListener("click", function () {
+                    navigator.clipboard.writeText(code).catch(function () {});
+                });
+            }
+        </script>
+    </body>
+</html>
