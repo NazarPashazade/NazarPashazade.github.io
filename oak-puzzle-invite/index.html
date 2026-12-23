@@ -6,91 +6,533 @@
         <meta name="robots" content="noindex" />
         <title>Play Oak Puzzle with me</title>
         <style>
+            * {
+                box-sizing: border-box;
+            }
             body {
                 margin: 0;
                 min-height: 100vh;
-                display: grid;
-                place-items: center;
-                background: #f3e9da;
-                color: #4a3426;
+                color: #4a2a17;
+                background: #cfe2f1;
                 font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
             }
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                background: linear-gradient(rgba(255, 246, 234, 0) 28%, rgba(243, 233, 218, 0.62) 55%, rgba(243, 233, 218, 0.92)),
+                    url("bg.jpg") center top / cover no-repeat;
+            }
             main {
-                width: 100%;
-                max-width: 400px;
-                box-sizing: border-box;
-                padding: 40px 20px;
+                position: relative;
+                max-width: 460px;
+                margin: 0 auto;
+                padding: 28px 16px 48px;
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+            .serif {
+                font-family: Georgia, "Times New Roman", serif;
+            }
+            .brand {
                 text-align: center;
             }
-            h1 {
-                font-family: Georgia, serif;
-                font-size: 32px;
-                margin: 0 0 6px;
+            .brand img.icon {
+                display: block;
+                width: 84px;
+                height: 84px;
+                margin: 0 auto 8px;
+                border-radius: 22px;
+                border: 3px solid #fff6ea;
+                box-shadow: 0 8px 22px rgba(60, 34, 20, 0.35);
             }
-            p {
-                margin: 0 0 14px;
+            .brand h1 {
+                margin: 0;
+                font: 700 40px/1.1 Georgia, "Times New Roman", serif;
+                color: #4a2a17;
+                text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+            }
+            .brand p {
+                margin: 2px 0 0;
+                font-size: 16px;
+                color: #4a2a17;
+            }
+            .divider {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            .divider i {
+                display: block;
+                width: 70px;
+                height: 1.5px;
+                background: #6b5a2e;
+                opacity: 0.7;
+            }
+            .divider svg {
+                width: 22px;
+                height: 22px;
+            }
+            .invite {
+                position: relative;
+                margin-top: 6px;
+                padding: 0 18px 22px;
+                border-radius: 30px;
+                border: 1.5px solid rgba(255, 255, 255, 0.85);
+                text-align: center;
+                background: rgba(255, 246, 234, 0.93);
+                box-shadow: 0 10px 30px rgba(60, 34, 20, 0.22);
+            }
+            .sprig {
+                position: absolute;
+                right: -14px;
+                top: 6px;
+                width: 120px;
+                transform: rotate(35deg);
+                pointer-events: none;
+            }
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: -20px;
+                padding: 9px 22px 9px 14px;
+                border-radius: 999px;
+                background: linear-gradient(#ffe08a, #f2b53a);
+                border: 2px solid #fff3cf;
+                color: #5e3320;
+                font-weight: 800;
+                font-size: 16px;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                box-shadow: 0 4px 10px rgba(94, 51, 32, 0.3);
+            }
+            .badge svg {
+                width: 24px;
+                height: 24px;
+            }
+            .invite h2 {
+                margin: 16px 8px 16px;
+                font: 700 27px/1.2 Georgia, "Times New Roman", serif;
+                color: #4a2a17;
+            }
+            .reward {
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                padding: 14px 20px;
+                border-radius: 24px;
+                background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 250, 210, 0.16), transparent 70%),
+                    linear-gradient(#717d2e, #525b1c 55%, #3f4614);
+                border: 2px solid #c9a645;
+                box-shadow: inset 0 0 0 1px rgba(255, 236, 170, 0.35), 0 0 16px rgba(242, 181, 58, 0.35),
+                    0 6px 14px rgba(60, 40, 10, 0.28);
+            }
+            .reward::before,
+            .reward::after {
+                content: "";
+                position: absolute;
+                width: 86px;
+                height: 86px;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M10 70C14 40 34 22 62 18 58 46 40 64 10 70Z'/%3E%3Cpath d='M30 76C36 58 50 48 70 46 64 64 52 72 30 76Z' opacity='0.7'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+                opacity: 0.1;
+                pointer-events: none;
+            }
+            .reward::before {
+                left: -8px;
+                bottom: -18px;
+            }
+            .reward::after {
+                right: -10px;
+                top: -16px;
+                transform: scaleX(-1) rotate(160deg);
+            }
+            .coins {
+                position: relative;
+                flex: none;
+                width: 66px;
+                height: 66px;
+                filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+            }
+            .reward .text {
+                position: relative;
+                text-align: left;
+            }
+            .reward strong {
+                display: block;
+                font-size: 32px;
+                font-weight: 800;
+                line-height: 1.1;
+                background: linear-gradient(#fff3b0, #f6c84a 55%, #e3a227);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.4));
+            }
+            .reward .sub {
+                display: block;
+                font-size: 16px;
+                color: #fffaf0;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            }
+            .label {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 20px 0 10px;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: #5d4636;
+            }
+            .label::before,
+            .label::after {
+                content: "";
+                flex: 1;
+                height: 1.5px;
+                background: #5d4636;
+                opacity: 0.45;
+            }
+            .ticket {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 8px 8px 8px 20px;
+                border-radius: 18px;
+                border: 2px dashed #8a6a4a;
+                background: rgba(255, 252, 245, 0.8);
             }
             .code {
-                display: inline-block;
-                margin: 4px 0 18px;
-                padding: 12px 22px;
-                border-radius: 18px;
-                background: #fbf0de;
-                border: 2px dashed #d6a53d;
-                font-size: 30px;
+                flex: 1;
+                min-width: 0;
+                font-size: clamp(22px, 7vw, 28px);
                 font-weight: 700;
-                letter-spacing: 0.18em;
+                letter-spacing: 0.14em;
+                color: #4a2a17;
                 user-select: all;
+            }
+            .copy {
+                flex: none;
+                width: 50px;
+                height: 50px;
+                display: grid;
+                place-items: center;
+                padding: 0;
+                border-radius: 50%;
+                border: 1.5px solid #d6a53d;
+                background: linear-gradient(#ffeeba, #f6d58a);
+                color: #5e3320;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s, border-color 0.15s;
+            }
+            .copy.done {
+                border-color: #4d661c;
+                background: linear-gradient(#8aa63c, #5f7a24);
+                color: #fff;
+            }
+            .copy svg {
+                width: 24px;
+                height: 24px;
+            }
+            .copy:focus-visible,
+            .stores a:focus-visible {
+                outline: 3px solid #b97a1d;
+                outline-offset: 3px;
+            }
+            .hint {
+                margin: 10px 0 0;
+                font-size: 15px;
+                color: #5d4636;
             }
             .stores {
                 display: flex;
-                flex-direction: column;
+                flex-wrap: wrap;
                 align-items: center;
+                justify-content: center;
                 gap: 12px;
+                margin-top: 18px;
             }
             .stores a {
                 display: block;
+                border-radius: 10px;
             }
             .stores img {
                 display: block;
-                height: 54px;
+                height: 52px;
                 width: auto;
             }
-            .stores a:focus-visible {
-                outline: 3px solid #b97a1d;
-                outline-offset: 4px;
-                border-radius: 10px;
+            .peek h3 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                margin: 0 0 10px;
+                font: italic 700 26px/1.2 Georgia, "Times New Roman", serif;
+                color: #4a2a17;
+                text-shadow: 0 0 10px rgba(255, 246, 234, 0.95), 0 0 3px rgba(255, 246, 234, 0.9);
+            }
+            .peek h3 svg {
+                width: 30px;
+                height: 22px;
+            }
+            .shots {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px 0 8px;
+            }
+            .shots img {
+                display: block;
+                width: 31%;
+                height: auto;
+                border-radius: 18px;
+                border: 3px solid #fff6ea;
+                box-shadow: 0 8px 20px rgba(60, 34, 20, 0.35);
+            }
+            .shots img:nth-child(1) {
+                transform: rotate(-6deg) scale(0.93);
+                margin-right: -3%;
+            }
+            .shots img:nth-child(2) {
+                position: relative;
+                z-index: 1;
+                width: 36%;
+            }
+            .shots img:nth-child(3) {
+                transform: rotate(6deg) scale(0.93);
+                margin-left: -3%;
+            }
+            .how {
+                padding: 16px 12px 18px;
+                border-radius: 26px;
+                border: 1.5px solid rgba(255, 255, 255, 0.85);
+                background: rgba(255, 246, 234, 0.93);
+                box-shadow: 0 6px 18px rgba(60, 34, 20, 0.18);
+            }
+            .how h3 {
+                margin: 0 0 14px;
+                text-align: center;
+                font: 700 26px/1.2 Georgia, "Times New Roman", serif;
+                color: #4a2a17;
+            }
+            .steps {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: grid;
+                grid-template-columns: 1fr auto 1fr auto 1fr;
+                align-items: start;
+                gap: 2px;
+            }
+            .steps li {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                text-align: center;
+                font-size: 15px;
+                line-height: 1.3;
+                font-weight: 500;
+            }
+            .step-icon {
+                width: 54px;
+                height: 54px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                background: linear-gradient(#ffeeba, #f6d58a);
+                border: 1.5px solid #e2b65a;
+                color: #5e3320;
+            }
+            .step-icon svg {
+                width: 28px;
+                height: 28px;
+            }
+            .chev {
+                align-self: start;
+                margin-top: 14px;
+                width: 18px;
+                height: 24px;
+                color: #b97a1d;
+            }
+            .brand img.icon {
+                animation: float 4s ease-in-out infinite;
+            }
+            .badge {
+                position: relative;
+                overflow: hidden;
+            }
+            .badge::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 40%;
+                left: -60%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+                transform: skewX(-20deg);
+                animation: shine 3.6s ease-in-out infinite;
+            }
+            .coins {
+                animation: pop 2.4s ease-in-out infinite;
+                transform-origin: 50% 80%;
+            }
+            @keyframes float {
+                50% {
+                    transform: translateY(-5px);
+                }
+            }
+            @keyframes shine {
+                0%,
+                55% {
+                    left: -60%;
+                }
+                100% {
+                    left: 130%;
+                }
+            }
+            @keyframes pop {
+                50% {
+                    transform: scale(1.08) rotate(-3deg);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .brand img.icon,
+                .badge::after,
+                .coins {
+                    animation: none;
+                }
             }
             [hidden] {
                 display: none !important;
-            }
-            .hint {
-                font-size: 15px;
-                color: #7a5a44;
             }
         </style>
     </head>
     <body>
         <main>
-            <h1>Oak Puzzle</h1>
-            <p>A friend invited you to play five relaxing games in one.</p>
-            <div id="codeBox" hidden>
-                <p class="hint" id="codeHint">Your friend's invite code:</p>
-                <div class="code" id="code"></div>
-            </div>
-            <div class="stores">
-                <a id="play" href="https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle">
-                    <img src="../links/google-play.png" alt="Get it on Google Play" />
-                </a>
-                <a id="apple" href="https://apps.apple.com/app/id6843186173">
-                    <img src="../links/app-store.svg" alt="Download on the App Store" />
-                </a>
-            </div>
-            <p class="hint" id="typeHint" hidden>
-                After installing, open Oak Puzzle, go to Invite and type the code above.
-            </p>
+            <header class="brand">
+                <img class="icon" src="../play/icon.jpg" alt="" />
+                <h1>Oak Puzzle</h1>
+                <p data-t="tagline">Calm minds, brighter days</p>
+                <div class="divider" aria-hidden="true">
+                    <i></i>
+                    <svg viewBox="0 0 24 24"><path d="M5 20C5 11 11 5 20 4c0 9-6 15-15 16Z" fill="#6b8a2e" /><path d="M5 20 15 9" stroke="#fff6ea" stroke-width="1.3" /></svg>
+                    <i></i>
+                </div>
+            </header>
+
+            <section class="invite">
+                <img class="sprig" src="sprig-a.png" alt="" />
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4.6" y="11.4" width="14.8" height="9.2" rx="1.2" fill="#5e3320" />
+                        <rect x="3.4" y="7.8" width="17.2" height="4" rx="1" fill="#5e3320" />
+                        <path d="M12 7.8V20.6M3.4 11.8H20.6" stroke="#f2b53a" stroke-width="1" />
+                        <path d="M12 7.6C10.7 4.4 7.6 3.5 6.9 5.3C6.3 6.9 8.9 7.8 12 7.6ZM12 7.6C13.3 4.4 16.4 3.5 17.1 5.3C17.7 6.9 15.1 7.8 12 7.6Z" fill="#5e3320" />
+                    </svg>
+                    <span data-t="invited">You're invited</span>
+                </div>
+                <h2 data-t="title">A friend invited you!</h2>
+                <div class="reward">
+                    <svg class="coins" viewBox="0 0 60 62" aria-hidden="true"><defs><linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset="0.5" stop-color="#f7c948"/><stop offset="1" stop-color="#e09a22"/></linearGradient><linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98515"/><stop offset="0.45" stop-color="#f6c447"/><stop offset="1" stop-color="#b8770f"/></linearGradient></defs><path d="M5 44 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="20" cy="44" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="20" cy="44" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M5 38 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="20" cy="38" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="20" cy="38" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M5 32 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="20" cy="32" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="20" cy="32" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M27 52 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="42" cy="52" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="42" cy="52" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M27 46 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="42" cy="46" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="42" cy="46" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M27 40 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="42" cy="40" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="42" cy="40" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/><path d="M27 34 v5.2 a15 6.2 0 0 0 30 0 v-5.2" fill="url(#side)" stroke="#9a6410" stroke-width="0.8"/><ellipse cx="42" cy="34" rx="15" ry="6.2" fill="url(#face)" stroke="#a56a12" stroke-width="0.8"/><ellipse cx="42" cy="34" rx="11" ry="4.2" fill="none" stroke="#c98a1a" stroke-width="0.9" opacity="0.8"/></svg>
+                    <div class="text">
+                        <strong><span>+50</span> <span data-t="coinsWord">Coins</span></strong>
+                        <span class="sub" data-t="reward">for you when you join</span>
+                    </div>
+                </div>
+
+                <div id="codeBox" hidden>
+                    <p class="label" data-t="codeLabel">Friend's invite code</p>
+                    <div class="ticket">
+                        <div class="code" id="code"></div>
+                        <button class="copy" id="copy" type="button" data-aria="copy" aria-label="Copy">
+                            <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" />
+                                <path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3" />
+                            </svg>
+                            <svg id="doneIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                <path d="M5 12.5l4.5 4.5L19 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="hint" id="typeHint" data-t="hint" hidden>Enter it in Oak Puzzle → Invite.</p>
+                </div>
+
+                <div class="stores">
+                    <a id="play" href="https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle">
+                        <img src="../links/google-play.png" alt="Get it on Google Play" />
+                    </a>
+                    <a id="apple" href="https://apps.apple.com/app/id6843186173">
+                        <img src="../links/app-store.svg" alt="Download on the App Store" />
+                    </a>
+                </div>
+            </section>
+
+            <section class="peek">
+                <h3>
+                    <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11C8 3 20 2 28 6 22 14 10 18 2 11Z" fill="#6b8a2e" /></svg>
+                    <span data-t="peek">A peek inside</span>
+                    <svg viewBox="0 0 30 22" aria-hidden="true" style="transform: scaleX(-1)"><path d="M2 11C8 3 20 2 28 6 22 14 10 18 2 11Z" fill="#6b8a2e" /></svg>
+                </h3>
+                <div class="shots">
+                    <img src="shot-1.jpg" alt="Oak Puzzle home screen" loading="lazy" />
+                    <img src="shot-2.jpg" alt="Oak Puzzle board" loading="lazy" />
+                    <img src="shot-3.jpg" alt="More games in Oak Puzzle" loading="lazy" />
+                </div>
+            </section>
+
+            <section class="how">
+                <h3 data-t="how">How it works</h3>
+                <ol class="steps">
+                    <li>
+                        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10 12 14.5 16.5 10M5 19h14" /></svg></div>
+                        <span data-t="s1">Install the game.</span>
+                    </li>
+                    <svg class="chev" viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l8 7-8 7" /></svg>
+                    <li>
+                        <div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 5.5H4v1.5a3.5 3.5 0 0 0 3.2 3.5M17 5.5h3v1.5a3.5 3.5 0 0 1-3.2 3.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 14v3.5M8.5 20h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></div>
+                        <span data-t="s2">Win your first level.</span>
+                    </li>
+                    <svg class="chev" viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l8 7-8 7" /></svg>
+                    <li>
+                        <div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.6" y="11.4" width="14.8" height="9.2" rx="1.2" /><rect x="3.4" y="7.8" width="17.2" height="4" rx="1" /><path d="M12 7.8V20.6M3.4 11.8H20.6" stroke="#f6d58a" stroke-width="1" /><path d="M12 7.6C10.7 4.4 7.6 3.5 6.9 5.3C6.3 6.9 8.9 7.8 12 7.6ZM12 7.6C13.3 4.4 16.4 3.5 17.1 5.3C17.7 6.9 15.1 7.8 12 7.6Z" /></svg></div>
+                        <span data-t="s3">Accept: +50 coins.</span>
+                    </li>
+                </ol>
+            </section>
         </main>
         <script>
+            var TEXT = {
+                en: { copy: "Copy", copied: "Copied", tagline: "Calm minds, brighter days", invited: "You're invited", title: "A friend invited you!", coinsWord: "Coins", reward: "for you when you join", codeLabel: "Friend's invite code", hint: "Enter it in Oak Puzzle → Invite.", peek: "A peek inside", how: "How it works", s1: "Install the game.", s2: "Win your first level.", s3: "Accept: +50 coins." },
+                az: { copy: "Kopyala", copied: "Kopyalandı", tagline: "Sakit zehnlər, daha parlaq günlər", invited: "Dəvət olunmusan", title: "Dostun səni dəvət edib!", coinsWord: "Qızıl", reward: "qoşulanda sənə", codeLabel: "Dostunun dəvət kodu", hint: "Oak Puzzle → Dəvət et bölməsinə yaz.", peek: "İçəridən baxış", how: "Necə işləyir", s1: "Oyunu yüklə.", s2: "İlk səviyyəni qazan.", s3: "Qəbul et: +50 qızıl." },
+                ru: { copy: "Копировать", copied: "Скопировано", tagline: "Спокойный ум — яркие дни", invited: "Тебя пригласили", title: "Друг зовёт тебя в игру!", coinsWord: "монет", reward: "тебе при вступлении", codeLabel: "Код приглашения друга", hint: "Введи его в Oak Puzzle → Пригласить.", peek: "Загляни внутрь", how: "Как это работает", s1: "Установи игру.", s2: "Пройди первый уровень.", s3: "Прими: +50 монет." },
+                tr: { copy: "Kopyala", copied: "Kopyalandı", tagline: "Huzurlu zihin, daha aydın günler", invited: "Davet edildin", title: "Arkadaşın seni davet etti!", coinsWord: "Altın", reward: "katılınca sana", codeLabel: "Arkadaşının davet kodu", hint: "Oak Puzzle → Davet et bölümüne yaz.", peek: "İçeriye bir bakış", how: "Nasıl çalışır", s1: "Oyunu yükle.", s2: "İlk seviyeni kazan.", s3: "Kabul et: +50 altın." },
+                de: { copy: "Kopieren", copied: "Kopiert", tagline: "Ruhiger Geist, hellere Tage", invited: "Du bist eingeladen", title: "Ein Freund lädt dich ein!", coinsWord: "Münzen", reward: "für dich beim Beitritt", codeLabel: "Code deines Freundes", hint: "Gib ihn in Oak Puzzle → Einladen ein.", peek: "Ein Blick hinein", how: "So funktioniert’s", s1: "Spiel installieren.", s2: "Erstes Level gewinnen.", s3: "Annehmen: +50 Münzen." },
+                es: { copy: "Copiar", copied: "Copiado", tagline: "Mente en calma, días más brillantes", invited: "Estás invitado", title: "¡Un amigo te invita!", coinsWord: "monedas", reward: "para ti al unirte", codeLabel: "Código de tu amigo", hint: "Escríbelo en Oak Puzzle → Invitar.", peek: "Un vistazo", how: "Cómo funciona", s1: "Instala el juego.", s2: "Gana tu primer nivel.", s3: "Acepta: +50 monedas." },
+                pt: { copy: "Copiar", copied: "Copiado", tagline: "Mente calma, dias mais brilhantes", invited: "Você foi convidado", title: "Um amigo convidou você!", coinsWord: "moedas", reward: "para você ao entrar", codeLabel: "Código do seu amigo", hint: "Digite em Oak Puzzle → Convidar.", peek: "Uma espiadinha", how: "Como funciona", s1: "Instale o jogo.", s2: "Vença a primeira fase.", s3: "Aceite: +50 moedas." },
+                fr: { copy: "Copier", copied: "Copié", tagline: "Esprit calme, jours plus lumineux", invited: "Tu es invité", title: "Un ami t’invite !", coinsWord: "pièces", reward: "pour toi en rejoignant", codeLabel: "Code de ton ami", hint: "Saisis-le dans Oak Puzzle → Inviter.", peek: "Un aperçu", how: "Comment ça marche", s1: "Installe le jeu.", s2: "Gagne ton premier niveau.", s3: "Accepte : +50 pièces." },
+            };
+            var asked = /[?&]lang=([a-z]{2})/.exec(location.search);
+            var lang = asked ? asked[1] : (navigator.language || "en").slice(0, 2).toLowerCase();
+            if (!TEXT[lang]) lang = "en";
+            document.documentElement.lang = lang;
+            document.title = TEXT[lang].title;
+            document.querySelectorAll("[data-t]").forEach(function (node) {
+                node.textContent = TEXT[lang][node.getAttribute("data-t")];
+            });
+            document.querySelectorAll("[data-aria]").forEach(function (node) {
+                node.setAttribute("aria-label", TEXT[lang][node.getAttribute("data-aria")]);
+            });
+
             var PLAY = "https://play.google.com/store/apps/details?id=com.nazarpashazade.oakpuzzle";
             var match = /[?&]c=([A-HJ-NP-Za-hj-np-z2-9]{8})/.exec(location.search);
             var code = match ? match[1].toUpperCase() : "";
@@ -107,16 +549,65 @@
             if (code) {
                 document.getElementById("code").textContent = code;
                 document.getElementById("codeBox").hidden = false;
-                document.getElementById("typeHint").hidden = false;
+                document.getElementById("typeHint").hidden = !ios;
             }
             if (ios) document.getElementById("play").hidden = true;
-            else if (!android) document.getElementById("typeHint").hidden = true;
             if (android) {
                 document.getElementById("apple").hidden = true;
                 document.getElementById("codeBox").hidden = true;
-                document.getElementById("typeHint").hidden = true;
                 location.replace(PLAY);
             }
+
+            function writeClipboard(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).catch(function () {
+                        return legacyCopy(text);
+                    });
+                }
+                return legacyCopy(text);
+            }
+            function legacyCopy(text) {
+                return new Promise(function (resolve, reject) {
+                    var area = document.createElement("textarea");
+                    area.value = text;
+                    area.setAttribute("readonly", "");
+                    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+                    document.body.appendChild(area);
+                    area.focus();
+                    area.select();
+                    area.setSelectionRange(0, text.length);
+                    var ok = false;
+                    try {
+                        ok = document.execCommand("copy");
+                    } catch (e) {}
+                    document.body.removeChild(area);
+                    if (ok) resolve();
+                    else reject();
+                });
+            }
+            var copyTimer;
+            function showCopied(done) {
+                var button = document.getElementById("copy");
+                button.classList.toggle("done", done);
+                button.setAttribute("aria-label", TEXT[lang][done ? "copied" : "copy"]);
+                document.getElementById("copyIcon").hidden = done;
+                document.getElementById("doneIcon").hidden = !done;
+            }
+            document.getElementById("copy").addEventListener("click", function () {
+                writeClipboard(code).then(function () {
+                    showCopied(true);
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(function () {
+                        showCopied(false);
+                    }, 2000);
+                }).catch(function () {
+                    var range = document.createRange();
+                    range.selectNodeContents(document.getElementById("code"));
+                    var selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                });
+            });
             if (ios && code && navigator.clipboard) {
                 document.getElementById("apple").addEventListener("click", function () {
                     navigator.clipboard.writeText(code).catch(function () {});
