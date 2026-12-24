@@ -92,7 +92,7 @@ The daily reminder works as described under "Reminders": your phone writes it, a
 Apple may show its own rating prompt after a few won levels. We receive no information from it.
 </li>
 </ul>
-<p>The sections about Android backup and Google Play updates apply only to the Android version.</p>
+<p>The sections about Android backup and the Android part of "Updates" apply only to the Android version.</p>
 <h2>Information stored on your device</h2>
 <p>The game saves the following on your device so that it can continue where you left off:</p>
 <ul>
@@ -431,14 +431,26 @@ Delivered coin balances depend on the device backup. Nothing about purchases is 
 nothing is sent to us or to anyone else, and the game needs no connection for it. At most one reminder arrives a day,
 and never at night. Turning the switch off removes every reminder the game had planned.</p>
 <h2>Updates</h2>
-<p>On Android, the game asks Google Play on your phone whether a newer version is available (Google Play's in-app
-updates). If one is, Google Play shows its own update dialog. Google Play handles the check and the download under its
-own privacy policy. The game sends nothing to us and learns only whether to offer the update. On your device it saves
-only the version you said no to and when, so that it does not ask again for a few days.</p>
+<ul>
+<li><strong>Small updates.</strong> The game downloads fixes and new content from Expo's update service (EAS Update) and uses them the
+next time it starts. Expo receives your IP address, the platform, the app version, the update the game already has and
+a random install ID that Expo's library creates on your device. It does not receive your profile or progress. Expo
+handles this under its own privacy policy.</li>
+<li><strong>Oldest supported version.</strong> The game reads a small file on our website (hosted by GitHub Pages) that names the oldest
+version still allowed to play. GitHub receives your IP address and browser information, as for any web page. If your
+version is older and your store already offers a newer one, the game asks you to update before you keep playing.</li>
+<li><strong>Android.</strong> The game asks Google Play on your phone whether a newer version is available (Google Play's in-app
+updates). If one is, Google Play shows its own update dialog, or its full-screen update when your version is too old.
+Google Play handles the check and the download under its own privacy policy. On your device the game saves only the
+version you said no to and when, so that it does not ask again for a while.</li>
+<li><strong>iPhone.</strong> The game asks Apple's public App Store lookup for the newest version in your country and shows an update
+note when there is one. Apple receives your IP address under its own privacy policy.</li>
+</ul>
 <h2>Third parties</h2>
 <p>The game uses Google AdMob for ads, Google Play Billing for optional purchases, and Play Games Services for optional
 cloud authentication.
 Firebase Authentication and Firestore support optional public rankings and cloud profiles.
+Expo's update service delivers small updates to the game, as described under "Updates".
 It has no analytics software of its own. Android's
 own backup service, part of your phone, stores the copy described above under Google's privacy policy. If you
 install the game from Google Play, Google processes data about the download and about crashes under its own privacy
