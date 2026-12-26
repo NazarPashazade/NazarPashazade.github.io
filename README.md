@@ -22,6 +22,7 @@ The public pages for Atropia Studio's games: privacy policies, terms and links. 
 | `app-ads.txt`                 | the AdMob seller record. Google checks it at the site's root.        |
 | `.well-known/assetlinks.json` | lets KALDRIX on Android open `join/` links. Never edit by hand. |
 | `.nojekyll`                   | serves the files as they are, without Jekyll.                        |
+| `kaldrix-update/minimum.json` | the oldest KALDRIX version allowed to play, per platform. Raise a number only when that version is live for everyone in the store. |
 | `links/logo.png`              | the studio logo on the links page.                                   |
 
 ## Changing a page
