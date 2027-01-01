@@ -11,6 +11,7 @@ The public pages for Atropia Studio's games: privacy policies, terms and links. 
 | Oak Puzzle   | [Play in the browser](https://nazarpashazade.github.io/play/) | a short playable level. Built by `playable/build.mjs` in the `oak-promo` project; never edit it by hand. |
 | Oak Puzzle   | [Privacy policy](https://nazarpashazade.github.io/oak-puzzle-privacy/)                   | the game's privacy policy, linked from the app      |
 | Oak Puzzle   | [Delete your account](https://nazarpashazade.github.io/oak-puzzle-privacy/delete-account.html)     | how to delete the cloud profile and its data        |
+| Oak Stonefall | [Privacy policy](https://nazarpashazade.github.io/oak-stonefall-privacy/) | the game's privacy policy, linked from the app |
 | KALDRIX | [Privacy policy](https://nazarpashazade.github.io/kaldrix-privacy/)                 | the game's privacy policy                           |
 | KALDRIX | [Terms of use](https://nazarpashazade.github.io/kaldrix-terms/)                     | the online terms                                    |
 | KALDRIX | [Delete your online ID](https://nazarpashazade.github.io/kaldrix-delete-online-id/) | how to delete the online ID                         |
