@@ -16,7 +16,7 @@ a{color:#9a5a3c}
 <body>
 <main>
 <h1>Oak Puzzle — Privacy Policy</h1>
-<p>Effective date: 27 December 2026</p>
+<p>Effective date: 1 January 2027</p>
 <p>Reviewed for <code>3.5.1</code>: 29 November 2026.</p>
 <p>This page is published at <a href="https://nazarpashazade.github.io/oak-puzzle-privacy/" rel="nofollow">Oak Puzzle's privacy website</a>.</p>
 <p>Oak Puzzle is a single-player puzzle game published by Atropia Studio ("we"). This policy explains what the game does with
@@ -121,7 +121,7 @@ your coins in each game, which you earn by playing and spend on helpers and ston
 activity paid or cost (these totals stay on the device);
 </li>
 <li>
-the stone sets you own, the awards you collected, the day's tasks and weekly goal you collected;
+the stone sets you own, the awards you collected and the day's bonus tasks;
 </li>
 <li>
 what you bought through Google Play: a record of each purchase (Google Play's purchase token) so that its coins are
@@ -129,13 +129,11 @@ added once, and whether ads are removed;
 </li>
 <li>
 your settings (language, sound effects and their volume, background music and its volume, theme, simple effects,
-the daily reminder and its hour);
+the daily reminder);
 </li>
 <li>
-the day's task progress, including Oak Puzzle levels and which games you played, your streak and leaf shields;
-</li>
-<li>
-the name and score of yesterday's leaderboard winner, so that the daily screen can show them;
+the days you opened the game, your days in a row and shields, the stone pieces you opened and when, your best combo and
+Daily Challenge score of the day, and which games you played that day;
 </li>
 <li>
 your invite code, how many friends it has paid, and, for a friend, the code received from the install link or typed in, and whether
@@ -224,7 +222,9 @@ it can keep ads rare. This never leaves your device.
 <p>Oak Puzzle's optional public rankings use Firebase, independently of Google's public gaming profile.</p>
 <ul>
 <li>
-<strong>Your permission first.</strong> Tap "Join public leaderboard" to participate.
+<strong>Your permission first.</strong> Tap "Join" to participate. The game offers it when you tap Play until you join, and
+the Leaders page always has it. Closing that offer shares nothing.
+
 Existing cloud-profile users are not enrolled automatically. All games remain available without joining.
 </li>
 <li>
@@ -348,7 +348,7 @@ privately, in Cloud Firestore (Frankfurt, Germany). The game never asks you to s
 signed-in account can read, replace or delete it.
 </li>
 <li>
-<strong>What it holds.</strong> Progress, coins, awards, daily tasks, the coin history, your Profile (including your profile photo,
+<strong>What it holds.</strong> Progress, coins, awards, the days you opened the game, daily stone pieces and bonus tasks, the coin history, your Profile (including your profile photo,
 leaderboard choices and blocked players) and settings. Purchases are restored from the store instead; ad history and
 update prompts stay on the device.
 </li>
@@ -431,9 +431,13 @@ On a new phone, "Restore purchases" asks Google Play for Remove ads and any unfi
 Delivered coin balances depend on the device backup. Nothing about purchases is sent to us.</p>
 <p>Everything in the game can also be earned by playing.</p>
 <h2>Reminders</h2>
-<p>The daily reminder is off until you turn it on in Settings, and you choose the hour. It is written by your own phone:
+<p>The daily reminder is off until you turn it on in the game. It is written by your own phone:
 nothing is sent to us or to anyone else, and the game needs no connection for it. At most one reminder arrives a day,
 and never at night. Turning the switch off removes every reminder the game had planned.</p>
+<h2>The date</h2>
+<p>When you open the game on a new day, it asks a Google server (<code>firestore.googleapis.com</code>) for the current time, so that a
+wrong phone clock does not cost you a day. The request carries nothing about you or your game. Google receives your IP
+address, as for any web request. Without a connection the game uses your phone's clock.</p>
 <h2>Updates</h2>
 <ul>
 <li><strong>Small updates.</strong> The game downloads fixes and new content from Expo's update service (EAS Update) and uses them the
